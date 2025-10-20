@@ -1,0 +1,32 @@
+{% extends 'shopapp/base.html' %}
+
+{% block title %}
+    Shop Index
+{% endblock %}
+
+{% block body %}
+    <h1>Shop Index</h1>
+    <h2>Метка времени на сайте</h2>
+    <div>Time running: {{ time_running|date:"H:i:s" }}</div>
+
+    <h2>Список товаров</h2>
+    {% comment "Используем тег for — перебираем список продуктов. Фильтры: upper (делает текст прописными), floatformat (формат чисел)" %}{% endcomment %}
+    <ul>
+        {% for product in products %}
+            <li>{{ product.name|upper }} - Цена: {{ product.price|floatformat:2 }} руб.</li>
+        {% empty %}
+            <li>Товаров нет</li>
+        {% endfor %}
+    </ul>
+
+    {% comment "Используем тег if — условие. Фильтр: length (подсчет количества элементов)" %}{% endcomment %}
+    {% if products|length > 0 %}
+        <p>Всего товаров: {{ products|length }}</p>
+    {% else %}
+        <p>Каталог пуст</p>
+    {% endif %}
+
+    <h2>Просто случайный текст (здесь может быть реклама)</h2>
+    {% comment "Используем тег lorem — для тестового текста" %}{% endcomment %}
+    <div>{% lorem 3 p %}</div>
+{% endblock %}
