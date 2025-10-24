@@ -13,4 +13,4 @@ def shop_index(request: HttpRequest) -> HttpResponse:
         "time_running": timezone.now(),
         "products": products
     }
-    return render(request, 'shopapp/shop-index.html', context=context)
+    return render(request, 'shopapp/shop_index.html', context=context)
