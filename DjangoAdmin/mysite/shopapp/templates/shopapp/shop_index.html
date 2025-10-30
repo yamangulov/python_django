@@ -1,0 +1,15 @@
+{% extends 'shopapp/base.html' %}
+
+{% block title %}Главная - Магазин{% endblock %}
+
+{% block content %}
+<h1>Добро пожаловать в магазин</h1>
+<h2>Доступные страницы:</h2>
+<ul>
+    {% for page in pages %}
+    <li>
+        <a href="{{ page.url }}">{{ page.name }}</a>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}
