@@ -1,0 +1,19 @@
+<!-- shopapp/templates/shopapp/upload_form.html -->
+{% extends "shopapp/base.html" %}
+
+{% block title %}Загрузка файла{% endblock %}
+
+{% block content %}
+    <h1>Загрузить файл (макс. 1 Мб)</h1>
+    <form action="{% url 'shopapp:upload_file' %}" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="file" required>
+        <button type="submit">Загрузить</button>
+    </form>
+    {% if message %}
+        <p style="color: green;">{{ message }}</p>
+    {% endif %}
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+{% endblock %}

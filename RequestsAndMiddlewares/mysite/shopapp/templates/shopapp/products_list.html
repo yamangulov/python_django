@@ -1,0 +1,23 @@
+{% extends 'shopapp/base.html' %}
+
+{% block title %}Список продуктов{% endblock %}
+
+{% block content %}
+<h1>Список продуктов</h1>
+
+{% if products %}
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+    {% for product in products %}
+    <div style="border: 1px solid #ddd; padding: 15px; border-radius: 5px;">
+        <h3>{{ product.name }}</h3>
+        <p><strong>Описание:</strong> {{ product.description }}</p>
+        <p><strong>Цена:</strong> {{ product.price }} руб.</p>
+        <p><strong>В наличии:</strong> {{ product.quantity }} шт.</p>
+        <p><small>Добавлено: {{ product.created_at|date:"d.m.Y H:i" }}</small></p>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>Продукты не найдены.</p>
+{% endif %}
+{% endblock %}
