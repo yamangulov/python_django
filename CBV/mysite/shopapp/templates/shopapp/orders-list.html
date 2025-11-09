@@ -19,13 +19,11 @@
               {% for product in order.products.all %}
                 <li>{{ product.name }} for ${{ product.price }}</li>
               {% endfor %}
-
             </ul>
           </div>
-
+          <a href="{% url 'shopapp:order_detail' order.pk %}">Details</a>
         </div>
       {% endfor %}
-
     </div>
   {% else %}
     <h3>No orders yet</h3>
