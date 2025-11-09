@@ -1,0 +1,128 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дмитрий Алексеев — Frontend-разработчик</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+
+</head>
+<body>
+    <div class="container">
+        <!-- Хедер -->
+        <header>
+            <nav class="menu">
+                <a href="#">Услуги</a>
+                <a href="#">Портфолио</a>
+                <a href="#">Стоимость</a>
+            </nav>
+            <div>
+                <span class="header-phone">+7 (499) 995-55-77</span>
+                <button class="header-btn open-popup">Заказать звонок</button>
+            </div>
+        </header>
+
+        <!-- Первый блок -->
+        <section class="first-block">
+            <div class="first-block-info">
+                <h1>Дмитрий Алексеев</h1>
+                <span>Frontend-разработчик и веб-верстальщик</span>
+                <button class="more-btn">Узнать больше</button>
+            </div>
+            <img class="first-block-img" src="{% static 'img/man.png' %}" alt="Frontend-разработчик">
+        </section>
+
+        <!-- Блок "Что я делаю" -->
+        <section class="services-block">
+            <div class="services-title">Что я делаю</div>
+            <div class="services-list">
+                <div class="service-card">
+                    <img src="{% static 'img/1.png' %}" alt="Иконка 1">
+                    <p>Вёрстка лендингов-страниц и сайтов любой сложности</p>
+                </div>
+                <div class="service-card">
+                    <img src="{% static 'img/2.png' %}" alt="Иконка 2">
+                    <p>Адаптивная вёрстка под все браузеры и устройства</p>
+                </div>
+                <div class="service-card">
+                    <img src="{% static 'img/3.png' %}" alt="Иконка 3">
+                    <p>Frontend-разработка и программирование</p>
+                </div>
+                <div class="service-card">
+                    <img src="{% static 'img/4.png' %}" alt="Иконка 4">
+                    <p>Исправление и доработка существующей вёрстки</p>
+                </div>
+            </div>
+            <button class="service-btn">Узнать стоимость</button>
+        </section>
+
+        <!-- Блок "Примеры работ" -->
+        <section class="portfolio-block">
+            <div class="portfolio-title">Примеры работ</div>
+            <div class="portfolio-list">
+                <div class="portfolio-card">
+                    <img src="{% static 'img/e1.png' %}" alt="Сайт психолога Веры Антоновой">
+                    <p>Сайт психолога Веры Антоновой</p>
+                </div>
+                <div class="portfolio-card">
+                    <img src="{% static 'img/e2.png' %}" alt="Сайт магазина детской одежды">
+                    <p>Сайт магазина детской одежды</p>
+                </div>
+                <div class="portfolio-card">
+                    <img src="{% static 'img/e3.png' %}" alt="Сайт магазина «Рыболов»">
+                    <p>Сайт магазина «Рыболов»</p>
+                </div>
+            </div>
+            <button class="portfolio-btn">Заказать проект</button>
+        </section>
+    </div>
+
+    <!-- Синий секционный блок (на всю ширину) -->
+    <section class="blue-section">
+        <div class="blue-content">
+            <h2>Адаптивная вёрстка под все устройства и браузеры от 1000 ₽ всего за 4 часа.*</h2>
+            <p>* Срок и стоимость могут отличаться от заявленных и рассчитываются индивидуально, в зависимости от сложности задачи.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-wrapper">
+                <div class="footer-block">
+                    <a href="#">Услуги</a>
+                    <a href="#">Портфолио</a>
+                    <a href="#">Стоимость</a>
+                </div>
+                <div class="footer-block">
+                    <div>dmitry@alekseev.com</div>
+                    <div>+7 (499) 995 77 55</div>
+                </div>
+                <div class="footer-btn-socials-col">
+                    <button class="header-btn open-popup">Заказать звонок</button>
+                    <div class="footer-socials">
+                        <a href="#"><img src="{% static 'img/fb.png' %}" alt="Facebook"></a>
+                        <a href="#"><img src="{% static 'img/vk.png' %}" alt="VK"></a>
+                        <a href="#"><img src="{% static 'img/telegram.png' %}" alt="Telegram"></a>
+                        <a href="#"><img src="{% static 'img/you.png' %}" alt="YouTube"></a>
+                        <a href="#"><img src="{% static 'img/inst.png' %}" alt="Instagram"></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Всплывающее окно -->
+    <div class="popup-container">
+        <form class="popup-window" id="sendForm">
+            <input type="text" name="name" placeholder="Введите ваше имя">
+            <input type="email" name="email" placeholder="Введите email" required>
+            <button type="submit" id="popup-send">Отправить</button>
+        </form>
+    </div>
+    <script src="{% static 'scripts.js' %}"></script>
+</body>
+</html>
