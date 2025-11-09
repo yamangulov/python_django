@@ -10,14 +10,12 @@
     <div>
     {% for product in products %}
       <div>
-        <p>Name: {{ product.name }}</p>
+        <p>Name: <a href="{% url 'shopapp:product_detail' product.pk %}">{{ product.name }}</a></p>
         <p>Price: {{ product.price }}</p>
         <p>Discount: {% firstof product.discount 'no discount' %}</p>
       </div>
     {% endfor %}
-
     </div>
-
   {% else %}
     <h3>No products yet</h3>
   {% endif %}

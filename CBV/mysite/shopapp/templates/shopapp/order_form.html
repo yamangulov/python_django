@@ -1,0 +1,17 @@
+{% extends 'shopapp/base.html' %}
+
+{% block title %}
+  {% if form.instance.pk %} Update Order {% else %} Create Order {% endif %}
+{% endblock %}
+
+{% block body %}
+  <h1>{% if form.instance.pk %} Update Order {% else %} Create Order {% endif %}</h1>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">{% if form.instance.pk %} Save Changes {% else %} Create Order {% endif %}</button>
+  </form>
+
+  <a href="{% url 'shopapp:orders_list' %}">Back to orders list</a>
+{% endblock %}
