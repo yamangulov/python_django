@@ -16,15 +16,14 @@
         <p>Discount: {% firstof product.discount 'no discount' %}</p>
       </div>
     {% endfor %}
-
     </div>
-
   {% else %}
     <h3>No products yet</h3>
   {% endif %}
 
   <div>
-    <a href="{% url 'shopapp:product_create' %}"
-      >Create a new product</a>
+    {% if perms.shopapp.add_product %}
+      <a href="{% url 'shopapp:product_create' %}">Create a new product</a>
+    {% endif %}
   </div>
 {% endblock %}

@@ -6,15 +6,20 @@
 
 {% block body %}
   <h1>Create product</h1>
+
+  {% if user.is_authenticated %}
+    <p>Вы вошли как <strong>{{ user.username }}</strong>. Этот пользователь будет указан как создатель продукта автоматически.</p>
+  {% else %}
+    <p style="color:red;">Пожалуйста, войдите в систему для создания продукта.</p>
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Create</button>
+  </form>
+
   <div>
-    <form method="post">
-      {% csrf_token %}
-      {{ form.as_p }}
-      <button type="submit">Create</button>
-    </form>
-  </div>
-  <div>
-    <a href="{% url 'shopapp:products_list' %}"
-    >Back to products list</a>
+    <a href="{% url 'shopapp:products_list' %}">Back to products list</a>
   </div>
 {% endblock %}
