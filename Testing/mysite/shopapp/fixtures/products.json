@@ -1,0 +1,14 @@
+[
+{
+  "model": "shopapp.product",
+  "pk": 1,
+  "fields": {
+    "name": "Test Product",
+    "description": "",
+    "price": "100.00",
+    "discount": 0,
+    "created_at": "2025-11-14T18:40:28.209Z",
+    "archived": false
+  }
+}
+]
