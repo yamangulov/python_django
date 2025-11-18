@@ -47,6 +47,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.locale.LocaleMiddleware',  # Добавлено для поддержки локализации
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -114,7 +115,20 @@ TIME_ZONE = 'UTC'
 
 USE_I18N = True
 
+USE_L10N = True  # Добавлено для поддержки локализации форматов дат и чисел
+
 USE_TZ = True
+
+# Пути к папке с файлами перевода (локалями)
+LOCALE_PATHS = [
+    BASE_DIR / 'locale',
+]
+
+# Список доступных языков для сайта
+LANGUAGES = [
+    ('en', 'English'),
+    ('ru', 'Russian'),
+]
 
 
 # Static files (CSS, JavaScript, Images)

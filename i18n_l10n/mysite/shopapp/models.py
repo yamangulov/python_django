@@ -1,5 +1,13 @@
+"""
+Модели приложения ShopApp.
+
+Определяются модели Product, ProductImage и Order,
+с поддержкой интернационализации для verbose_name в Product и Order.
+"""
+
 from django.contrib.auth.models import User
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 def product_preview_directory_path(instance: "Product", filename: str) -> str:
@@ -10,8 +18,15 @@ def product_preview_directory_path(instance: "Product", filename: str) -> str:
 
 
 class Product(models.Model):
+    """
+    Модель продукта с названием, описанием, ценой, скидкой, датой создания,
+    статусом архивирования и превью изображением.
+    """
+
     class Meta:
         ordering = ["name", "price"]
+        verbose_name = _("Product")
+        verbose_name_plural = _("Products")
 
     name = models.CharField(max_length=100)
     description = models.TextField(null=False, blank=True)
@@ -33,12 +48,23 @@ def product_images_directory_path(instance: "ProductImage", filename: str) -> st
 
 
 class ProductImage(models.Model):
+    """
+    Изображения продуктов с описанием.
+    """
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="images")
     image = models.ImageField(upload_to=product_images_directory_path)
     description = models.CharField(max_length=200, null=False, blank=True)
 
 
 class Order(models.Model):
+    """
+    Модель заказа с адресом доставки, промокодом,
+    датой создания, пользователем и связанными продуктами.
+    """
+    class Meta:
+        verbose_name = _("Order")
+        verbose_name_plural = _("Orders")
+
     delivery_address = models.TextField(null=True, blank=True)
     promocode = models.CharField(max_length=20, null=False, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
