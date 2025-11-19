@@ -4,7 +4,6 @@
   About me
 {% endblock %}
 
-
 {% block body %}
   <h1>User info</h1>
   {% if user.is_authenticated %}
@@ -13,7 +12,16 @@
     <p>First name: {{ user.first_name }}</p>
     <p>Last name: {{ user.last_name }}</p>
     <p>Email: {{ user.email }}</p>
-    <p>Bio: {{ user.profile.bio }}</p>
+    <p>Bio: {{ profile.bio }}</p>
+
+    <h3>Avatar</h3>
+    {% if profile.avatar %}
+      <img src="{{ profile.avatar.url }}" alt="Avatar" width="150">
+    {% else %}
+      <p>No avatar uploaded.</p>
+    {% endif %}
+
+    <p><a href="{% url 'myauth:user-profile-edit' user.pk %}">Change avatar</a></p>
   {% else %}
     <h2>User is anonymous</h2>
   {% endif %}

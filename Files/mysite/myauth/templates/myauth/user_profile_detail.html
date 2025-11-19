@@ -1,0 +1,24 @@
+{% extends 'myauth/base.html' %}
+
+{% block title %}
+  Profile: {{ user_obj.username }}
+{% endblock %}
+
+{% block body %}
+  <h1>Profile of {{ user_obj.username }}</h1>
+  <p>First name: {{ user_obj.first_name }}</p>
+  <p>Last name: {{ user_obj.last_name }}</p>
+  <p>Email: {{ user_obj.email }}</p>
+  <p>Bio: {{ profile.bio }}</p>
+
+  <h3>Avatar</h3>
+  {% if profile.avatar %}
+    <img src="{{ profile.avatar.url }}" alt="Avatar" width="150">
+  {% else %}
+    <p>No avatar uploaded.</p>
+  {% endif %}
+
+  {% if can_edit %}
+    <p><a href="{% url 'myauth:user-profile-edit' user_obj.pk %}">Edit Profile</a></p>
+  {% endif %}
+{% endblock %}
