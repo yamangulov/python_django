@@ -8,20 +8,22 @@
 {% block body %}
   <h1>{% blocktrans %}Product <strong>{{ product.name }}</strong>{% endblocktrans %}</h1>
   <div>
-    <div>{% trans "Description:" %} <em>{{ product.description }}</em></div>
+    <div>
+      {% trans "Description:" %} <em>{{ product.description }}</em>
+    </div>
     <div>{% trans "Price:" %} {{ product.price }}</div>
     <div>{% trans "Discount:" %} {{ product.discount }}</div>
     <div>{% trans "Archived:" %} {{ product.archived }}</div>
 
     {% if product.preview %}
-      <img src="{{ product.preview.url }}" alt="{{ product.preview.name }}">
+      <img src="{{ product.preview.url }}" alt="{% trans 'Product preview' %}">
     {% endif %}
 
     <h3>{% trans "Images:" %}</h3>
     <div>
       {% for img in product.images.all %}
         <div>
-          <img src="{{ img.image.url }}" alt="{{ img.image.name }}">
+          <img src="{{ img.image.url }}" alt="{% trans 'Product image' %}">
           <div>{{ img.description }}</div>
         </div>
       {% empty %}
@@ -39,9 +41,7 @@
     <a href="{% url 'shopapp:products_list' %}">{% trans "Back to products list" %}</a>
   </div>
 
-  {# Плюрализация для количества картинок #}
-<div>
-{% blocktrans count images_count=product.images.count %}There is {{ images_count }} image available.{% plural %}There are {{ images_count }} images available.{% endblocktrans %}
-</div>
-
+  <div>
+    {% blocktrans count images_count=product.images.count %}There is {{ images_count }} image available.{% plural %}There are {{ images_count }} images available.{% endblocktrans %}
+  </div>
 {% endblock %}
