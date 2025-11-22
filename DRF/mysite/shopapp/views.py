@@ -1,3 +1,9 @@
+"""
+Views приложения shopapp.
+
+Включает классические представления для сайта и ViewSetы DRF для API.
+"""
+
 from timeit import default_timer
 
 from django.http import HttpResponse, HttpRequest, HttpResponseRedirect, JsonResponse
@@ -7,8 +13,12 @@ from django.views import View
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 
+from rest_framework import viewsets, permissions, filters
+from django_filters.rest_framework import DjangoFilterBackend
+
 from .forms import ProductForm
 from .models import Product, Order, ProductImage
+from .serializers import ProductSerializer, OrderSerializer
 
 
 class ShopIndexView(View):
@@ -27,14 +37,12 @@ class ShopIndexView(View):
 
 class ProductDetailsView(DetailView):
     template_name = "shopapp/products-details.html"
-    # model = Product
     queryset = Product.objects.prefetch_related("images")
     context_object_name = "product"
 
 
 class ProductsListView(ListView):
     template_name = "shopapp/products-list.html"
-    # model = Product
     context_object_name = "products"
     queryset = Product.objects.filter(archived=False)
 
@@ -47,7 +55,6 @@ class ProductCreateView(CreateView):
 
 class ProductUpdateView(UpdateView):
     model = Product
-    # fields = "name", "price", "description", "discount", "preview"
     template_name_suffix = "_update_form"
     form_class = ProductForm
 
@@ -64,7 +71,6 @@ class ProductUpdateView(UpdateView):
                 product=self.object,
                 image=image,
             )
-
         return response
 
 
@@ -109,3 +115,41 @@ class ProductsDataExportView(View):
             for product in products
         ]
         return JsonResponse({"products": products_data})
+
+
+# ---------------- Django REST Framework ViewSets ----------------
+
+class ProductViewSet(viewsets.ModelViewSet):
+    """
+    ViewSet для управления продуктами (Product).
+    Поддерживает: просмотр (list/retrieve), создание, обновление, удаление через REST API.
+    Реализует: поиск (SearchFilter), сортировку (OrderingFilter).
+    """
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
+    permission_classes = [permissions.IsAuthenticatedOrReadOnly]
+
+    # Поиск и сортировка
+    filter_backends = [filters.SearchFilter, filters.OrderingFilter]
+    search_fields = ['name', 'description']
+    ordering_fields = ['name', 'price', 'created_at']
+
+
+class OrderViewSet(viewsets.ModelViewSet):
+    """
+    ViewSet для управления заказами (Order).
+    Поддерживает: просмотр, создание, обновление и удаление заказов через REST API.
+    Реализует: фильтрацию (DjangoFilterBackend), сортировку (OrderingFilter).
+
+    При создании автоматически назначает поле user из текущего аутентифицированного пользователя.
+    """
+    queryset = Order.objects.select_related('user').prefetch_related('products')
+    serializer_class = OrderSerializer
+    permission_classes = [permissions.IsAuthenticatedOrReadOnly]
+
+    filter_backends = [DjangoFilterBackend, filters.OrderingFilter]
+    filterset_fields = ['user', 'created_at', 'promocode']
+    ordering_fields = ['created_at', 'user']
+
+    def perform_create(self, serializer):
+        serializer.save(user=self.request.user)
