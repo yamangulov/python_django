@@ -1,13 +1,30 @@
 from django import forms
 
-from shopapp.models import Product
+from .models import Product
 
 
 class ProductForm(forms.ModelForm):
-    class Meta:
-        model = Product
-        fields = "name", "price", "description", "discount", "preview"
+    """
+    Форма для создания и редактирования товара.
+
+    Используется для ввода основных полей товара и загрузки
+    одного дополнительного изображения.
+    """
 
     images = forms.ImageField(
-        widget=forms.ClearableFileInput(attrs={"multiple": True}),
+        label="Дополнительное изображение",
+        required=False,
+        widget=forms.ClearableFileInput(),
+        help_text="Загрузите дополнительное изображение товара (необязательно).",
     )
+
+    class Meta:
+        """
+        Метаданные формы товара.
+
+        Определяет, какие поля модели Product используются в форме.
+        """
+
+        model = Product
+        fields = ("name", "price", "description", "discount", "preview")
+

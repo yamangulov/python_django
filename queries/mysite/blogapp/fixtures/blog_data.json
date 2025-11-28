@@ -1,0 +1,120 @@
+[
+  {
+    "model": "blogapp.author",
+    "pk": 1,
+    "fields": {
+      "name": "Иван Петров",
+      "bio": "Автор технических статей о веб‑разработке."
+    }
+  },
+  {
+    "model": "blogapp.author",
+    "pk": 2,
+    "fields": {
+      "name": "Анна Смирнова",
+      "bio": "Пишет о Python и тестировании."
+    }
+  },
+  {
+    "model": "blogapp.category",
+    "pk": 1,
+    "fields": {
+      "name": "Django"
+    }
+  },
+  {
+    "model": "blogapp.category",
+    "pk": 2,
+    "fields": {
+      "name": "Базы данных"
+    }
+  },
+  {
+    "model": "blogapp.tag",
+    "pk": 1,
+    "fields": {
+      "name": "ORM"
+    }
+  },
+  {
+    "model": "blogapp.tag",
+    "pk": 2,
+    "fields": {
+      "name": "Оптимизация"
+    }
+  },
+  {
+    "model": "blogapp.tag",
+    "pk": 3,
+    "fields": {
+      "name": "PostgreSQL"
+    }
+  },
+  {
+    "model": "blogapp.tag",
+    "pk": 4,
+    "fields": {
+      "name": "Tutorial"
+    }
+  },
+  {
+    "model": "blogapp.article",
+    "pk": 1,
+    "fields": {
+      "title": "Введение в Django ORM",
+      "content": "Текст статьи о базовых возможностях Django ORM.",
+      "pub_date": "2025-01-01T10:00:00Z",
+      "author": 1,
+      "category": 1,
+      "tags": [1, 4]
+    }
+  },
+  {
+    "model": "blogapp.article",
+    "pk": 2,
+    "fields": {
+      "title": "Оптимизация запросов с select_related",
+      "content": "Статья о борьбе с проблемой N+1 запросов в Django.",
+      "pub_date": "2025-01-05T12:00:00Z",
+      "author": 1,
+      "category": 1,
+      "tags": [1, 2, 4]
+    }
+  },
+  {
+    "model": "blogapp.article",
+    "pk": 3,
+    "fields": {
+      "title": "Работа с ManyToMany и prefetch_related",
+      "content": "Материал о правильной загрузке связанных коллекций.",
+      "pub_date": "2025-01-10T09:30:00Z",
+      "author": 2,
+      "category": 1,
+      "tags": [2, 4]
+    }
+  },
+  {
+    "model": "blogapp.article",
+    "pk": 4,
+    "fields": {
+      "title": "Основы проектирования базы данных",
+      "content": "Общие рекомендации по проектированию схемы БД.",
+      "pub_date": "2025-01-15T15:00:00Z",
+      "author": 2,
+      "category": 2,
+      "tags": [3, 4]
+    }
+  },
+  {
+    "model": "blogapp.article",
+    "pk": 5,
+    "fields": {
+      "title": "Индексы и производительность запросов",
+      "content": "Разбор влияния индексов на производительность.",
+      "pub_date": "2025-01-20T18:45:00Z",
+      "author": 1,
+      "category": 2,
+      "tags": [2, 3]
+    }
+  }
+]
