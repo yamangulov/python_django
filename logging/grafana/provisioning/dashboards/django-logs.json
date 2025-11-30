@@ -1,0 +1,51 @@
+{
+  "id": null,
+  "title": "Django Application Logs",
+  "tags": ["django", "logs"],
+  "timezone": "browser",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Django Application Logs",
+      "type": "logs",
+      "targets": [
+        {
+          "expr": "{service=\"django_app\"}",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "h": 16,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "options": {
+        "showTime": true,
+        "showLabels": false,
+        "showCommonLabels": false,
+        "wrapLogMessage": true,
+        "prettifyLogMessage": false,
+        "enableLogDetails": true,
+        "dedupStrategy": "none",
+        "sortOrder": "Descending"
+      },
+      "pluginVersion": "9.5.0"
+    }
+  ],
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "templating": {
+    "list": []
+  },
+  "annotations": {
+    "list": []
+  },
+  "refresh": "5s",
+  "schemaVersion": 37,
+  "version": 0,
+  "links": []
+}
