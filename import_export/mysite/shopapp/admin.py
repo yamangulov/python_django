@@ -1,9 +1,12 @@
 from django.contrib import admin
 from django.db.models import QuerySet
 from django.http import HttpRequest
+from django.shortcuts import render, redirect
+from django.urls import path
 
 from .models import Product, Order, ProductImage
 from .admin_mixins import ExportAsCSVMixin
+from .forms import OrderImportForm
 
 
 class OrderInline(admin.TabularInline):
@@ -74,6 +77,7 @@ class ProductInline(admin.StackedInline):
 
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
+    change_list_template = 'shopapp/orders_changelist.html'
     inlines = [
         ProductInline,
     ]
@@ -84,3 +88,31 @@ class OrderAdmin(admin.ModelAdmin):
 
     def user_verbose(self, obj: Order) -> str:
         return obj.user.first_name or obj.user.username
+
+    def import_csv(self, request):
+        if request.method == "POST":
+            form = OrderImportForm(request.POST, request.FILES)
+            if form.is_valid():
+                file = form.cleaned_data['file']
+                import csv
+                import io
+                reader = csv.DictReader(io.StringIO(file.read().decode('utf-8')))
+                for row in reader:
+                    order = Order.objects.create(
+                        delivery_address=row['delivery_address'],
+                        promocode=row.get('promocode', ''),
+                        user_id=int(row['user']),
+                    )
+                    products_ids = [int(pid.strip()) for pid in row['products'].split(',')]
+                    order.products.set(products_ids)
+                return redirect("..")
+        else:
+            form = OrderImportForm()
+        return render(request, 'admin/csv_form.html', {'form': form})
+
+    def get_urls(self):
+        urls = super().get_urls()
+        my_urls = [
+            path('import-csv/', self.admin_site.admin_view(self.import_csv), name='import_orders'),
+        ]
+        return my_urls + urls
