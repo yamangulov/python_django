@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  django_app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DJANGO_SETTINGS_MODULE=mysite.settings
+    logging:
+      driver: loki
+      options:
+        loki-url: 'http://localhost:3100/loki/api/v1/push'
+        loki-external-labels: "service=django_app"
+    stop_grace_period: 30s
+    stop_signal: SIGTERM
+    depends_on:
+      - loki
+      - grafana
+
+  loki:
+    image: grafana/loki:2.8.0
+    network_mode: host
+    volumes:
+      - loki_data:/loki
+    command: -config.file=/etc/loki/local-config.yaml
+
+  grafana:
+    image: grafana/grafana:12.2.2
+    network_mode: host
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    depends_on:
+      - loki
+
+volumes:
+  loki_data:
+  grafana_data:
