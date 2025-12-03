@@ -1,12 +1,14 @@
 from csv import DictWriter
 from timeit import default_timer
 
+from django.core.cache import cache
 from django.http import HttpResponse, HttpRequest, HttpResponseRedirect, JsonResponse
-from django.shortcuts import render, reverse
+from django.shortcuts import render, reverse, get_object_or_404
 from django.urls import reverse_lazy
 from django.views import View
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from django.contrib.auth.models import User
 from rest_framework.parsers import MultiPartParser
 from rest_framework.request import Request
 from rest_framework.response import Response
@@ -18,7 +20,8 @@ from django_filters.rest_framework import DjangoFilterBackend
 from .common import save_csv_products
 from .forms import ProductForm
 from .models import Product, Order, ProductImage
-from .serializers import ProductSerializer
+from .serializers import ProductSerializer, OrderSerializer
+
 
 
 class ProductViewSet(ModelViewSet):
@@ -178,3 +181,50 @@ class ProductsDataExportView(View):
             for product in products
         ]
         return JsonResponse({"products": products_data})
+
+
+class UserOrdersListView(LoginRequiredMixin, ListView):
+    """
+    View for displaying orders of a specific user.
+    """
+    template_name = "shopapp/user_orders_list.html"
+    context_object_name = "orders"
+
+    def get_queryset(self):
+        self.owner = get_object_or_404(User, pk=self.kwargs["user_id"])
+        return (
+            Order.objects
+            .filter(user=self.owner)
+            .select_related("user")
+            .prefetch_related("products")
+            .order_by("pk")
+        )
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["owner"] = self.owner
+        return context
+
+
+class UserOrdersExportView(View):
+    """
+    View for exporting orders of a specific user in JSON format with caching.
+    """
+
+    def get(self, request: HttpRequest, user_id: int) -> JsonResponse:
+        cache_key = f"user_orders_{user_id}"
+        cached_data = cache.get(cache_key)
+        if cached_data is not None:
+            return JsonResponse(cached_data)
+
+        owner = get_object_or_404(User, pk=user_id)
+        orders = (
+            Order.objects
+            .filter(user=owner)
+            .order_by("pk")
+            .prefetch_related("products")
+        )
+        serializer = OrderSerializer(orders, many=True)
+        data = {"orders": serializer.data}
+        cache.set(cache_key, data, timeout=300)  # Cache for 5 minutes
+        return JsonResponse(data)
