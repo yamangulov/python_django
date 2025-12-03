@@ -1,5 +1,6 @@
 from timeit import default_timer
 
+from django.contrib.syndication.views import Feed
 from django.http import HttpResponse, HttpRequest, HttpResponseRedirect, JsonResponse
 from django.shortcuts import render, reverse
 from django.urls import reverse_lazy
@@ -135,3 +136,21 @@ class ProductsDataExportView(View):
             for product in products
         ]
         return JsonResponse({"products": products_data})
+
+
+class LatestProductsFeed(Feed):
+    title = "Latest products"
+    link = "/products/"
+    description = "Latest products from our shop"
+
+    def items(self):
+        return Product.objects.filter(archived=False).order_by('-created_at')[:10]
+
+    def item_title(self, obj):
+        return obj.name
+
+    def item_description(self, obj):
+        return obj.description
+
+    def item_link(self, obj):
+        return obj.get_absolute_url()
