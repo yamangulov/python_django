@@ -1,0 +1,50 @@
+[
+  {
+    "model": "auth.user",
+    "pk": 1,
+    "fields": {
+      "username": "admin",
+      "first_name": "",
+      "last_name": "",
+      "email": "admin@example.com",
+      "password": "pbkdf2_sha256$260000$abcdefghijklmnopqrstuv$xyz1234567890abcdef1234567890abcdef",
+      "is_staff": true,
+      "is_active": true,
+      "is_superuser": true,
+      "last_login": null,
+      "date_joined": "2022-07-24T11:20:36.181Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 2,
+    "fields": {
+      "username": "user1",
+      "first_name": "",
+      "last_name": "",
+      "email": "user1@example.com",
+      "password": "pbkdf2_sha256$260000$abcdefghijklmnopqrstuv$xyz1234567890abcdef1234567890abcdef",
+      "is_staff": false,
+      "is_active": true,
+      "is_superuser": false,
+      "last_login": null,
+      "date_joined": "2022-07-24T11:20:36.181Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 3,
+    "fields": {
+      "username": "user2",
+      "first_name": "",
+      "last_name": "",
+      "email": "user2@example.com",
+      "password": "pbkdf2_sha256$260000$abcdefghijklmnopqrstuv$xyz1234567890abcdef1234567890abcdef",
+      "is_staff": false,
+      "is_active": true,
+      "is_superuser": false,
+      "last_login": null,
+      "date_joined": "2022-07-24T11:20:36.181Z"
+    }
+  }
+]
