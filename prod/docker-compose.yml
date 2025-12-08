@@ -1,0 +1,23 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./mysite/db.sqlite3:/app/mysite/db.sqlite3
+    environment:
+      - DJANGO_DEBUG=1
+      - PYTHONPATH=/app
+    restart: always
+  
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+    restart: always
+    depends_on:
+      - web
